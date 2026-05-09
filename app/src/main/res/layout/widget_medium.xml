@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_medium_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:background="@drawable/widget_background"
+    android:paddingHorizontal="20dp"
+    android:paddingVertical="16dp">
+
+    <TextView
+        android:id="@+id/widget_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="palavra do dia"
+        android:textColor="#999999"
+        android:textSize="10sp"
+        android:letterSpacing="0.14"
+        android:textAllCaps="true" />
+
+    <TextView
+        android:id="@+id/widget_word"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Efêmero"
+        android:textColor="#1A1A1A"
+        android:textSize="26sp"
+        android:fontFamily="serif" />
+
+    <TextView
+        android:id="@+id/widget_meaning"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Algo que dura muito pouco tempo; passageiro, transitório."
+        android:textColor="#666666"
+        android:textSize="13sp"
+        android:lineSpacingMultiplier="1.5"
+        android:maxLines="3"
+        android:ellipsize="end" />
+
+</LinearLayout>
