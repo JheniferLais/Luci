@@ -1,20 +1,35 @@
 package br.com.jlais.luci
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import br.com.jlais.luci.databinding.ActivityMainBinding
+import br.com.jlais.luci.repository.WordRepository
 
 class MainActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMainBinding
+    private var currentIndex = 0
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        val dailyWord = WordRepository.getDailyWord()
+        currentIndex = WordRepository.words.indexOf(dailyWord).coerceAtLeast(0)
+
+        displayWord(currentIndex)
+
+        binding.btnNextWord.setOnClickListener {
+            currentIndex = (currentIndex + 1) % WordRepository.words.size
+            displayWord(currentIndex)
         }
+    }
+
+    private fun displayWord(index: Int) {
+        val word = WordRepository.words[index]
+        binding.tvWord.text = word.title
+        binding.tvMeaning.text = word.meaning
+        binding.tvWordCount.text = "${index + 1} / ${WordRepository.words.size}"
     }
 }
