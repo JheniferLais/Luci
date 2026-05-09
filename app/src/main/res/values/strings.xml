@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Luci</string>
-    <string name="widget_small_description">Palavra do dia — compacto</string>
-    <string name="widget_medium_description">Palavra do dia com significado</string>
+    <string name="widget_small_description">Palavra</string>
+    <string name="widget_medium_description">Significado</string>
+
+    <string name="word_of_the_day">Palavra do dia</string>
+    <string name="next_word">Próxima palavra</string>
+
 </resources>
