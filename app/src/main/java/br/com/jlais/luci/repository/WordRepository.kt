@@ -1,7 +1,6 @@
 package br.com.jlais.luci.repository
 
 import br.com.jlais.luci.model.Word
-import java.util.Calendar
 
 object WordRepository {
 
