@@ -1,6 +1,7 @@
 package br.com.jlais.luci.repository
 
 import br.com.jlais.luci.model.Word
+import java.util.Calendar
 
 object WordRepository {
 
@@ -574,6 +575,8 @@ object WordRepository {
     )
 
     fun getDailyWord(): Word {
-        return words.random()
+        val calendar = Calendar.getInstance()
+        val seed = calendar.get(Calendar.YEAR) * 1000L + calendar.get(Calendar.DAY_OF_YEAR)
+        return words[(seed % words.size).toInt()]
     }
 }
