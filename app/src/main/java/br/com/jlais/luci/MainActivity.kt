@@ -6,7 +6,6 @@ import br.com.jlais.luci.databinding.ActivityMainBinding
 import br.com.jlais.luci.repository.WordRepository
 
 class MainActivity : AppCompatActivity() {
-
     private lateinit var binding: ActivityMainBinding
     private var currentIndex = 0
 
@@ -30,6 +29,11 @@ class MainActivity : AppCompatActivity() {
         val word = WordRepository.words[index]
         binding.tvWord.text = word.title
         binding.tvMeaning.text = word.meaning
-        binding.tvWordCount.text = "${index + 1} / ${WordRepository.words.size}"
+        binding.tvWordCount.text =
+            getString(
+                R.string.word_count,
+                index + 1,
+                WordRepository.words.size,
+            )
     }
 }

@@ -6,16 +6,15 @@ import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.content.Intent
 import android.widget.RemoteViews
-import br.com.jlais.luci.repository.WordRepository
 import br.com.jlais.luci.MainActivity
 import br.com.jlais.luci.R
+import br.com.jlais.luci.repository.WordRepository
 
 class LuciWidgetMedium : AppWidgetProvider() {
-
     override fun onUpdate(
         context: Context,
         appWidgetManager: AppWidgetManager,
-        appWidgetIds: IntArray
+        appWidgetIds: IntArray,
     ) {
         for (appWidgetId in appWidgetIds) {
             updateWidget(context, appWidgetManager, appWidgetId)
@@ -26,7 +25,7 @@ class LuciWidgetMedium : AppWidgetProvider() {
         fun updateWidget(
             context: Context,
             appWidgetManager: AppWidgetManager,
-            appWidgetId: Int
+            appWidgetId: Int,
         ) {
             val word = WordRepository.getDailyWord()
 
@@ -35,10 +34,13 @@ class LuciWidgetMedium : AppWidgetProvider() {
             views.setTextViewText(R.id.widget_meaning, word.meaning)
 
             val intent = Intent(context, MainActivity::class.java)
-            val pendingIntent = PendingIntent.getActivity(
-                context, 0, intent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-            )
+            val pendingIntent =
+                PendingIntent.getActivity(
+                    context,
+                    0,
+                    intent,
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+                )
             views.setOnClickPendingIntent(R.id.widget_medium_root, pendingIntent)
 
             appWidgetManager.updateAppWidget(appWidgetId, views)
