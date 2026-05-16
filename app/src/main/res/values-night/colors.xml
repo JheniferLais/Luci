@@ -14,4 +14,7 @@
     <color name="divider">#34312D</color>
     <color name="accent">#B59B78</color>
 
+    <color name="icon_primary">#000000</color>
+    <color name="link_color">#0000EE</color>
+
 </resources>

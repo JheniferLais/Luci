@@ -17,4 +17,13 @@
         <item name="android:fontFamily">@font/lato</item>
     </style>
 
+    <!-- Estilo do indicador do BottomNav -->
+    <style name="App.Custom.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <!-- Cor de fundo da pílula (pode ser uma versão bem clara da sua cor primária ou um cinza bem sutil) -->
+        <item name="android:color">@color/background</item>
+        <item name="android:width">44dp</item>
+        <item name="android:height">44dp</item>
+    </style>
+
+
 </resources>

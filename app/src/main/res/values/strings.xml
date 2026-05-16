@@ -8,4 +8,17 @@
     <string name="next_word">Próxima palavra</string>
 
     <string name="word_count">%1$d / %2$d</string>
+
+    <string name="favorite">Favorito</string>
+    <!--  Words  -->
+    <string name="previous_words">Palavras Anteriores</string>
+    <string name="search_hint">Procurar…</string>
+    <!--  Settings  -->
+    <string name="terms_of_service">Termos de Serviços</string>
+    <string name="privacy_policy">Política de Privacidade</string>
+    <string name="rate_app">Avalie este Aplicativo</string>
+    <!--  Bottom Navigation  -->
+    <string name="nav_home">Home</string>
+    <string name="nav_words">Palavras</string>
+    <string name="nav_settings">Configurações</string>
 </resources>
