@@ -21,7 +21,6 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.bottomNavigation.setOnItemSelectedListener { item ->
-            // 1. Descobre qual fragmento o usuário quer abrir
             val targetFragment =
                 when (item.itemId) {
                     R.id.nav_home -> HomeFragment()
@@ -30,15 +29,13 @@ class MainActivity : AppCompatActivity() {
                     else -> null
                 }
 
-            // 2. Pega o fragmento que está atualmente visível na tela
             val currentFragment = supportFragmentManager.findFragmentById(R.id.fragment_container)
 
-            // 3. Só navega se o alvo for válido E se for de uma classe diferente do atual
             if (targetFragment != null) {
                 if (currentFragment == null || currentFragment.javaClass != targetFragment.javaClass) {
                     navigateTo(targetFragment)
                 }
-                true // Retorna true para o Android pintar o ícone como selecionado
+                true
             } else {
                 false
             }

@@ -36,7 +36,6 @@ class WordsPresenter(
 
     override fun onToggleFavorite(word: Word) {
         favoritesRepository.toggleFavorite(word)
-        // Re-emite a lista atual para atualizar o estado visual
         view?.showWords(allWords)
     }
 }
